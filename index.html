@@ -138,10 +138,12 @@
   }
 
   function isTourism(props) {
-    const tourism = (props.tourism || '').toLowerCase();
-    const leisure = (props.leisure || '').toLowerCase();
-    return (tourism !== '' && !ACCOM_TYPES.includes(tourism)) || leisure !== '';
-  }
+  const tourism = (props.tourism || '').toLowerCase();
+  const leisure = (props.leisure || '').toLowerCase();
+  // exclude artwork karena isinya mural/seni publik bukan destinasi wisata
+  if (tourism === 'artwork') return false;
+  return (tourism !== '' && !ACCOM_TYPES.includes(tourism)) || leisure !== '';
+}
 
   function getType(props) {
     if (isHospital(props)) return 'hospital';
